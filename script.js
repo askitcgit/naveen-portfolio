@@ -33,10 +33,30 @@ const fadeObserver = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 document.querySelectorAll(
-  '.section-header, .about-grid, .skill-category, .skill-bar, .project-card, .contact-grid'
+  '.section-header, .about-grid, .skill-category, .skill-bar, .competencies, .timeline-item, .portfolio-card, .opensource, .contact-grid'
 ).forEach((el) => {
   el.classList.add('fade-in');
   fadeObserver.observe(el);
+});
+
+// Portfolio screenshot loading — show image when available, keep placeholder otherwise
+document.querySelectorAll('.portfolio-screenshot').forEach((img) => {
+  const showImage = () => {
+    img.classList.add('loaded');
+    const placeholder = img.previousElementSibling;
+    if (placeholder?.classList.contains('portfolio-placeholder')) {
+      placeholder.style.display = 'none';
+    }
+  };
+
+  if (img.complete && img.naturalWidth > 0) {
+    showImage();
+  } else {
+    img.addEventListener('load', showImage);
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+    });
+  }
 });
 
 // Skill bar animation
